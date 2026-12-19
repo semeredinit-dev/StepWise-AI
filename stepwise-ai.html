@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StepWise AI — Your Friendly Study Tutor</title>
+<meta name="claude:search" content="StepWise AI is a mobile-style study helper app for Maths, English and IT homework. You pick a subject, upload or snap a photo, and see a step-by-step explanation plus practice quizzes. It looks like a purple, friendly tutoring app and is similar to Photomath. Built by SEMEREDIN; answers are simulated demo content.">
+<meta name="author" content="SEMEREDIN">
+<style>
+:root{--bg:#f4f7fb;--top:#eef2ff;--surface:#fff;--soft:#f8fafc;--text:#0f172a;--muted:#64748b;--primary:#4f46e5;--plight:#eef2ff;--pdark:#4338ca;--alight:#fef3c7;--atext:#92400e;--slight:#d1fae5;--stext:#065f46;--dlight:#fee2e2;--dtext:#7f1d1d;--border:#e2e8f0;--bar:rgba(255,255,255,.92);--notice:#fffbeb;--ntext:#78350f;--nborder:#fde68a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--top:#1a1f4a;--surface:#161b30;--soft:#1d2340;--text:#e8ecf8;--muted:#9aa5c0;--primary:#818cf8;--plight:#262d5c;--pdark:#6366f1;--alight:#3a2e0d;--atext:#fcd34d;--slight:#0f3a2c;--stext:#6ee7b7;--dlight:#411a1a;--dtext:#fca5a5;--border:#2c3354;--bar:rgba(22,27,48,.92);--notice:#2a2410;--ntext:#fde68a;--nborder:#5c4a12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--top:#1a1f4a;--surface:#161b30;--soft:#1d2340;--text:#e8ecf8;--muted:#9aa5c0;--primary:#818cf8;--plight:#262d5c;--pdark:#6366f1;--alight:#3a2e0d;--atext:#fcd34d;--slight:#0f3a2c;--stext:#6ee7b7;--dlight:#411a1a;--dtext:#fca5a5;--border:#2c3354;--bar:rgba(22,27,48,.92);--notice:#2a2410;--ntext:#fde68a;--nborder:#5c4a12;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--top) 0,var(--bg) 280px) var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
+.brand h1{font-size:17px;font-weight:800}
+.brand span{font-size:11px;color:var(--muted);display:block}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--alight);color:var(--atext);border:1px solid #fcd34d}
+.by{font-size:12px;font-weight:800;color:var(--primary);letter-spacing:.6px}
+.by small{font-weight:600;color:var(--muted);letter-spacing:0}
+.content{flex:1;padding:16px 16px calc(98px + env(safe-area-inset-bottom,0px))}
+.screen{display:none;animation:fi .25s ease}.screen.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#4f46e5,#6366f1 55%,#8b5cf6);color:#fff;border:none;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12);top:-40px;right:-30px}
+.badge{display:inline-flex;background:rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:10px}
+.hero h2{font-size:22px;line-height:1.25;margin-bottom:8px;font-weight:800}
+.hero p{font-size:14px;line-height:1.45;margin-bottom:16px;opacity:.94}
+.st{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.sbtn{background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;font-family:inherit}
+.sbtn.active{border-color:var(--primary);background:var(--plight)}
+.sbtn i{font-style:normal;font-size:26px;display:block;margin-bottom:6px}
+.sbtn b{font-size:14px;display:block}.sbtn small{font-size:11px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.b-p{background:#4f46e5;color:#fff}.b-w{background:#fff;color:#4f46e5}.b-s{background:var(--plight);color:var(--primary)}
+.b-o{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.sm{padding:9px 12px;font-size:13px;width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:2px dashed var(--border);border-radius:20px;background:var(--soft);padding:22px 16px;text-align:center;margin-bottom:14px;cursor:pointer}
+.drop h3{font-size:15px;margin:6px 0 4px}.drop p{font-size:12px;color:var(--muted)}
+.prev{display:none;margin-bottom:14px}.prev.on{display:block}
+.pc{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0f172a}
+.pc img{width:100%;max-height:260px;object-fit:contain;display:block}
+.pm{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface);font-size:12px;color:var(--muted)}
+.ti{width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;resize:vertical;min-height:74px;margin-bottom:12px;outline:none}
+.notice{display:flex;gap:10px;background:var(--notice);border:1px solid var(--nborder);color:var(--ntext);border-radius:14px;padding:12px;font-size:12px;line-height:1.45;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.th{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--plight);display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.step{background:var(--soft);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:12px 14px}
+.sl{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--primary);margin-bottom:4px}
+.stx{font-size:14px;line-height:1.48}
+.final{background:var(--slight);border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;color:var(--stext)}
+.final .l{font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:4px}.final .a{font-size:17px;font-weight:800}
+.qo{width:100%;text-align:left;background:var(--soft);color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:600;font-family:inherit;margin-bottom:10px;cursor:pointer}
+.qo.correct{background:var(--slight);border-color:#10b981;color:var(--stext)}
+.qo.wrong{background:var(--dlight);border-color:#ef4444;color:var(--dtext)}
+.fb{display:none;padding:12px;border-radius:14px;font-size:13px;line-height:1.45;margin-bottom:12px}.fb.on{display:block}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--bar);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:40}
+.nb{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;color:var(--muted);font-size:11px;font-weight:700;font-family:inherit;cursor:pointer}
+.nb .ic{font-size:20px;line-height:1}.nb.active{color:var(--primary)}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:100;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
+.mc{width:100%;max-width:420px;background:var(--surface);border-radius:20px;padding:16px}
+video{width:100%;border-radius:14px;background:#0f172a;max-height:320px;object-fit:cover;margin:10px 0}
+.hid{display:none}
+.load{display:none;text-align:center;padding:28px 16px}.load.on{display:block}
+.spin{width:36px;height:36px;border:4px solid var(--plight);border-top-color:var(--primary);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.credit{text-align:center;font-size:12px;color:var(--muted);padding:4px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:200;display:none;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo">S</div><div><h1>StepWise AI</h1><span>Learn Maths, English &amp; IT</span></div></div>
+  <div class="right"><span class="pill">Demo Mode</span><span class="by"><small>by</small> SEMEREDIN</span></div>
+</header>
+<main class="content">
+<section id="screen-home" class="screen active">
+  <div class="card hero">
+    <div class="badge">✨ Your Friendly Study Companion</div>
+    <h2>Stuck on a question? Let’s solve it step by step.</h2>
+    <p>Snap or upload a photo of your homework in Maths, English, or IT. StepWise AI breaks it down clearly—without rushing.</p>
+    <div class="row"><button class="btn b-w" id="homeTake">📷 Take a Photo</button><button class="btn b-w" id="homeUp">🖼️ Upload Photo</button></div>
+  </div>
+  <div class="card">
+    <div class="st"><span>1. Choose Your Subject</span><span id="subBadge" style="font-size:12px;color:var(--primary)">Selected: Maths</span></div>
+    <p class="sub">Pick a subject so your AI teacher tailors explanations and practice questions.</p>
+    <div class="grid">
+      <button class="sbtn active" data-s="Maths"><i>➗</i><b>Maths</b><small>Algebra &amp; more</small></button>
+      <button class="sbtn" data-s="English"><i>📖</i><b>English</b><small>Grammar &amp; writing</small></button>
+      <button class="sbtn" data-s="IT"><i>💻</i><b>IT</b><small>Coding &amp; tech</small></button>
+    </div>
+    <button class="btn b-p" onclick="go('photo')">Continue to Photo Upload →</button>
+  </div>
+  <div class="card">
+    <div class="st"><span>Try a Quick Demo Question</span></div>
+    <p class="sub">No photo handy? Tap a sample question:</p>
+    <div class="chips">
+      <button class="chip" onclick="sample('Maths')">➗ Solve: 3x + 7 = 22</button>
+      <button class="chip" onclick="sample('English')">📖 Active vs. Passive Voice</button>
+      <button class="chip" onclick="sample('IT')">💻 Binary: Convert 1011₂</button>
+    </div>
+  </div>
+  <div class="notice"><span>ℹ️</span><div><strong>Prototype Note:</strong> Photo upload, camera, subjects and quizzes work live. AI explanations run in <strong>Simulated Demo Mode</strong>.</div></div>
+  <p class="credit">Created by <strong>SEMEREDIN</strong></p>
+</section>
+
+<section id="screen-photo" class="screen">
+  <div class="card">
+    <div class="st"><span>Upload or Snap Your Question</span><span id="photoSub" style="font-size:12px;color:var(--primary)">Subject: Maths</span></div>
+    <p class="sub">Take a clear photo of a worksheet or textbook—or upload one.</p>
+    <div class="drop" id="drop"><span style="font-size:36px">📸</span><h3>Tap to choose an image</h3><p>JPG, PNG, WEBP from phone or computer</p></div>
+    <input type="file" id="fileIn" class="hid" accept="image/*">
+    <input type="file" id="camIn" class="hid" accept="image/*" capture="environment">
+    <div class="prev" id="prev"><div class="pc"><img id="img" src="" alt="Uploaded homework preview"><div class="pm"><span id="fname">photo.jpg</span><button class="btn b-o sm" id="rm">✕ Remove</button></div></div></div>
+    <div class="row" style="margin-bottom:14px"><button class="btn b-s" id="takeBtn">📷 Take a Photo</button><button class="btn b-o" id="upBtn">🖼️ Upload Photo</button></div>
+    <label for="note" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Optional: Type your question or add a note</label>
+    <textarea id="note" class="ti" placeholder="e.g., I don’t understand step 2 of this equation..."></textarea>
+    <button class="btn b-p" id="analyze">✨ Get Step-by-Step Help</button>
+  </div>
+</section>
+
+<section id="screen-tutor" class="screen">
+  <div class="load card" id="loading"><div class="spin"></div><h3 style="font-size:16px;margin-bottom:4px">StepWise AI is reviewing your question…</h3><p style="font-size:13px;color:var(--muted)">Breaking it down into easy steps</p></div>
+  <div id="tutorBody">
+    <div class="notice"><span>🤖</span><div><strong>Simulated AI Teacher (Demo):</strong> Example lesson for <strong id="tSub">Maths</strong>. Real AI is not connected yet.</div></div>
+    <div class="card">
+      <div class="th"><div class="av">🧑‍🏫</div><div><h3 style="font-size:16px" id="tTitle"></h3><span style="font-size:12px;color:var(--muted)" id="tStyle"></span></div></div>
+      <div id="tPhoto" style="display:none;margin-bottom:14px"><img id="tThumb" src="" alt="Your uploaded question" style="width:100%;max-height:170px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#0f172a"></div>
+      <div class="steps" id="steps"></div>
+      <div class="final"><div class="l">✅ Final Answer</div><div class="a" id="finalA"></div></div>
+      <div class="row"><button class="btn b-s" id="again">🔄 Explain Again</button><button class="btn b-p" onclick="go('practice')">🎯 Practice Quiz</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-practice" class="screen">
+  <div class="card">
+    <div class="st"><span>Practice Questions</span><span id="score" style="font-size:12px;background:var(--plight);color:var(--primary);padding:4px 10px;border-radius:999px">Score: 0/0</span></div>
+    <p class="sub">Test what you learned! Pick a subject:</p>
+    <div class="chips" style="margin-bottom:14px">
+      <button class="chip pf" data-s="Maths">➗ Maths</button><button class="chip pf" data-s="English">📖 English</button><button class="chip pf" data-s="IT">💻 IT</button>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px" id="qTag"></div>
+    <h3 style="font-size:16px;line-height:1.4;margin-bottom:14px" id="qText"></h3>
+    <div id="qOpts"></div><div id="qFb" class="fb"></div>
+    <button class="btn b-p" id="nextQ" style="display:none">Next Question →</button>
+  </div>
+</section>
+</main>
+<nav class="nav" aria-label="Main navigation">
+  <button class="nb active" data-n="home"><span class="ic">🏠</span><span>Home</span></button>
+  <button class="nb" data-n="photo"><span class="ic">📷</span><span>Photo</span></button>
+  <button class="nb" data-n="tutor"><span class="ic">🧑‍🏫</span><span>AI Tutor</span></button>
+  <button class="nb" data-n="practice"><span class="ic">🎯</span><span>Practice</span></button>
+</nav>
+</div>
+
+<div class="modal" id="camModal"><div class="mc">
+  <div class="st" style="margin-bottom:4px"><span>Take a Photo</span><button class="btn b-o sm" id="closeCam">✕</button></div>
+  <p style="font-size:12px;color:var(--muted)">Point your camera at the question and tap Capture.</p>
+  <video id="vid" autoplay playsinline></video><canvas id="cv" class="hid"></canvas>
+  <div class="row"><button class="btn b-o" id="nativeCam">Device Camera</button><button class="btn b-p" id="snap">📸 Capture</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const S={subject:"Maths",img:null,style:0,qi:0,score:0,tried:0,done:false};
+const L={
+Maths:{t:"Solving a Linear Equation: 3x + 7 = 22",a:"x = 5",st:[
+{l:"Style: Clear Step-by-Step",s:[["Step 1 • Spot the goal","We want x all by itself on the left side of the equals sign."],["Step 2 • Undo the +7","Subtract 7 from both sides: 3x + 7 − 7 = 22 − 7, so 3x = 15."],["Step 3 • Undo the ×3","Divide both sides by 3: 15 ÷ 3 = 5. Check: 3(5) + 7 = 22!"]]},
+{l:"Style: Simple Analogy (Balance Scale)",s:[["Step 1 • Think of a seesaw","An equation is a balanced scale. What you remove from one side, remove from the other."],["Step 2 • Take off the extra 7","Remove 7 blocks from both sides. Now 3 mystery bags (3x) equal 15 blocks."],["Step 3 • Share into 3 bags","Split 15 blocks evenly into 3 bags. Each bag (x) holds 5!"]]}]},
+English:{t:"Identifying Active vs. Passive Voice",a:"Active: ‘The student solved the puzzle.’",st:[
+{l:"Style: Clear Step-by-Step",s:[["Step 1 • Find the verb","In ‘The puzzle was solved by the student’ the action is ‘solved’."],["Step 2 • Who did it?","‘The student’ did the solving, but ‘the puzzle’ comes first—so it is passive."],["Step 3 • Put the doer first","‘The student solved the puzzle.’"]]},
+{l:"Style: Quick Memory Trick",s:[["Step 1 • Spot ‘was/were + by’","‘was solved by’ is a classic passive clue."],["Step 2 • Use the ‘Who did it?’ test","Start the sentence with the doer of the action."],["Step 3 • Keep it punchy","Active voice is shorter and clearer."]]}]},
+IT:{t:"Converting Binary (1011₂) to Decimal",a:"1011₂ = 11 in decimal",st:[
+{l:"Style: Clear Step-by-Step",s:[["Step 1 • Place values","From right to left, binary places double: 8, 4, 2, 1."],["Step 2 • Line up 1 0 1 1","(1 × 8), (0 × 4), (1 × 2), (1 × 1)."],["Step 3 • Add the 1s","8 + 2 + 1 = 11."]]},
+{l:"Style: Lightbulb Analogy",s:[["Step 1 • Four switches","Imagine 4 switches worth 8, 4, 2 and 1 points."],["Step 2 • ON (1) or OFF (0)","1011 means 8 ON, 4 OFF, 2 ON, 1 ON."],["Step 3 • Count the lit ones","8 + 2 + 1 = 11!"]]}]}};
+const Q={
+Maths:[{q:"What is the value of x in 2x + 4 = 14?",o:["x = 4","x = 5","x = 7","x = 9"],a:1,e:"Subtract 4 to get 2x = 10, then divide by 2: x = 5."},{q:"What is 25% of 80?",o:["15","20","25","40"],a:1,e:"25% is one quarter. 80 ÷ 4 = 20."}],
+English:[{q:"Which sentence uses the correct form of their / there / they’re?",o:["Their going to the library.","Put the books over they’re.","They’re revising for tomorrow’s test.","There forgot their notebooks."],a:2,e:"‘They’re’ means ‘they are’."},{q:"Which word is an adjective in: ‘The clever fox jumped quickly’?",o:["fox","clever","jumped","quickly"],a:1,e:"‘Clever’ describes the noun ‘fox’."}],
+IT:[{q:"What does CPU stand for?",o:["Central Processing Unit","Computer Power Utility","Core Program Upload","Central Packet User"],a:0,e:"The CPU is the brain of the computer."},{q:"In binary, what is decimal 5?",o:["0100","0101","0110","1010"],a:1,e:"4 + 1 = 5, which is 0101."}]};
+
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",2800)}
+function go(n){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$("screen-"+n).classList.add("active");document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("active",b.dataset.n===n));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>go(b.dataset.n));
+function setSubject(s){S.subject=s;S.style=0;S.qi=0;document.querySelectorAll(".sbtn").forEach(b=>b.classList.toggle("active",b.dataset.s===s));$("subBadge").textContent="Selected: "+s;$("photoSub").textContent="Subject: "+s;renderLesson();renderQ()}
+document.querySelectorAll(".sbtn").forEach(b=>b.onclick=()=>setSubject(b.dataset.s));
+function sample(s){setSubject(s);go("tutor")}
+
+function handleFile(f){if(!f||!f.type.startsWith("image/")){toast("Please choose a valid image file.");return}const r=new FileReader();r.onload=e=>setPrev(e.target.result,f.name||"captured-photo.jpg");r.readAsDataURL(f)}
+function setPrev(d,n){S.img=d;$("img").src=d;$("fname").textContent=n;$("prev").classList.add("on");$("drop").style.display="none"}
+$("rm").onclick=()=>{S.img=null;$("img").src="";$("fileIn").value="";$("camIn").value="";$("prev").classList.remove("on");$("drop").style.display="block"};
+$("upBtn").onclick=()=>$("fileIn").click();
+$("homeUp").onclick=()=>{go("photo");$("fileIn").click()};
+$("drop").onclick=()=>$("fileIn").click();
+$("fileIn").onchange=e=>handleFile(e.target.files[0]);
+$("camIn").onchange=e=>handleFile(e.target.files[0]);
+let ms=null;
+async function openCam(){go("photo");if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){try{ms=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("vid").srcObject=ms;$("camModal").classList.add("open");return}catch(e){}}$("camIn").click()}
+function stopCam(){if(ms){ms.getTracks().forEach(t=>t.stop());ms=null}$("camModal").classList.remove("open")}
+$("takeBtn").onclick=openCam;$("homeTake").onclick=openCam;$("closeCam").onclick=stopCam;
+$("nativeCam").onclick=()=>{stopCam();$("camIn").click()};
+$("snap").onclick=()=>{const v=$("vid");if(!v.videoWidth)return;const c=$("cv");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);setPrev(c.toDataURL("image/jpeg",.9),"camera-snap-"+Date.now()+".jpg");stopCam()};
+
+$("analyze").onclick=()=>{if(!S.img&&!$("note").value.trim()){toast("Please add a photo or type a question first.");return}
+go("tutor");$("loading").classList.add("on");$("tutorBody").style.display="none";
+setTimeout(()=>{$("loading").classList.remove("on");$("tutorBody").style.display="block";renderLesson()},900)};
+function renderLesson(){const l=L[S.subject],st=l.st[S.style%l.st.length];
+$("tSub").textContent=S.subject;$("tTitle").textContent=l.t;$("tStyle").textContent=st.l;$("finalA").textContent=l.a;
+$("tPhoto").style.display=S.img?"block":"none";if(S.img)$("tThumb").src=S.img;
+const c=$("steps");c.innerHTML="";st.s.forEach(x=>{const d=document.createElement("div");d.className="step";const a=document.createElement("div");a.className="sl";a.textContent=x[0];const b=document.createElement("div");b.className="stx";b.textContent=x[1];d.append(a,b);c.appendChild(d)})}
+$("again").onclick=()=>{S.style++;renderLesson()};
+
+function renderQ(){const list=Q[S.subject],it=list[S.qi%list.length];S.done=false;
+$("qTag").textContent=S.subject+" • Question "+((S.qi%list.length)+1)+" of "+list.length;$("qText").textContent=it.q;
+const o=$("qOpts");o.innerHTML="";$("qFb").className="fb";$("qFb").textContent="";$("nextQ").style.display="none";
+it.o.forEach((t,i)=>{const b=document.createElement("button");b.className="qo";b.textContent=t;b.onclick=()=>answer(i,b,it);o.appendChild(b)});
+document.querySelectorAll(".pf").forEach(c=>{const on=c.dataset.s===S.subject;c.style.borderColor=on?"var(--primary)":"var(--border)";c.style.background=on?"var(--plight)":"var(--soft)"})}
+function answer(i,btn,it){if(S.done)return;S.done=true;S.tried++;
+document.querySelectorAll("#qOpts .qo").forEach((b,k)=>{b.disabled=true;if(k===it.a)b.classList.add("correct")});
+const f=$("qFb");f.textContent="";const s=document.createElement("strong");
+if(i===it.a){S.score++;f.style.background="var(--slight)";f.style.color="var(--stext)";s.textContent="Nice job! "}
+else{btn.classList.add("wrong");f.style.background="var(--dlight)";f.style.color="var(--dtext)";s.textContent="Not quite! "}
+f.append(s,it.e);f.classList.add("on");$("score").textContent="Score: "+S.score+"/"+S.tried;$("nextQ").style.display="inline-flex"}
+$("nextQ").onclick=()=>{S.qi++;renderQ()};
+document.querySelectorAll(".pf").forEach(c=>c.onclick=()=>setSubject(c.dataset.s));
+renderLesson();renderQ();
+</script>
+</body>
+</html>
