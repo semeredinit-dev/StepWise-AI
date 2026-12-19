@@ -1,7 +1,7 @@
 StepWise AI
 A mobile-friendly study helper prototype for Maths, English and IT homework. Pick a subject, upload or snap a photo of a question, and get a clear step-by-step explanation, then test yourself with practice quizzes.
 
-🔗 Live demo: ()
+🔗 Live demo: (https://semeredinit-dev.github.io/StepWise-AI/)
 
 Note: This is a prototype. The AI explanations are currently simulated demo content. A real AI API is not connected yet.
 
